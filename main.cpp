@@ -5,10 +5,10 @@ double normalCdf(double x) {
 	return 0.5 * std::erfc(-x / std::sqrt(2.0));
 }
 
-double blackScholesCall(double S, double K, double T, double r, double sigma) {
-	double d1 = ( std::log(S / K) + (r + std::pow(sigma, 2) / 2) * T ) / (sigma * std::sqrt(T));
-	double d2 = d1 - sigma * std::sqrt(T);
-	return S * normalCdf(d1) - K * std::exp(-r * T) * normalCdf(d2);
+double blackScholesCall(double spot, double strike, double timeToExpiry, double rate, double volatility) {
+	double d1 = ( std::log(spot / strike) + (rate + std::pow(volatility, 2) / 2) * timeToExpiry ) / (volatility * std::sqrt(timeToExpiry));
+	double d2 = d1 - volatility * std::sqrt(timeToExpiry);
+	return spot * normalCdf(d1) - strike * std::exp(-rate * timeToExpiry) * normalCdf(d2);
 }
 
 int main() {
