@@ -6,6 +6,9 @@ double normalCdf(double x) {
 }
 
 double blackScholesCall(double spot, double strike, double timeToExpiry, double rate, double volatility) {
+	if (spot <= 0 || strike <= 0 || timeToExpiry <= 0 || volatility <= 0) {
+		throw std::invalid_argument("spot, strike, time and volatility must be positive");
+	}
 	double d1 = ( std::log(spot / strike) + (rate + std::pow(volatility, 2) / 2) * timeToExpiry ) / (volatility * std::sqrt(timeToExpiry));
 	double d2 = d1 - volatility * std::sqrt(timeToExpiry);
 	return spot * normalCdf(d1) - strike * std::exp(-rate * timeToExpiry) * normalCdf(d2);
@@ -34,5 +37,12 @@ int main() {
 	std::cout << "Parity Check\n";
 	std::cout << std::boolalpha << blackScholesCall(100, 100, 0.5, 0.05, 0.2) << " - " << blackScholesPut(100, 100, 0.5, 0.05, 0.2) << " == Spot - Strike * e(-rate * timeToExpiry) "
 		<< (std::abs((blackScholesCall(100, 100, 0.5, 0.05, 0.2) - blackScholesPut(100, 100, 0.5, 0.05, 0.2)) - (100 - 100 * std::exp(-0.05 * 0.5))) < 1e-9) << "\n";
+
+	try {
+		blackScholesCall(-100, -500, 0, 0, 1);
+	}
+	catch (std::invalid_argument err) {
+		std::cout << "\n" << err.what() << "\n";
+	}
 	return 0;
 }
